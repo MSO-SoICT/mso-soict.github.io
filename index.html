@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cổng truy cập hệ thống quản lý thành viên và công việc của MSOLab.">
+  <meta name="theme-color" content="#f4f5f0">
+  <title>MSOLab | Cổng thành viên</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #142d29;
+      background: #f4f5f0;
+    }
+
+    body {
+      min-width: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: clamp(1rem, 5vw, 4.5rem);
+      display: grid;
+      place-items: center;
+    }
+
+    .portal {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      width: min(100%, 68rem);
+      min-height: 32rem;
+      overflow: hidden;
+      border: 1px solid #dce2d8;
+      border-radius: 1.5rem;
+      background: #fff;
+      box-shadow: 0 1.25rem 3.5rem rgba(20, 45, 41, .08);
+    }
+
+    .content {
+      align-self: center;
+      padding: clamp(1.5rem, 5.5vw, 4.5rem);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 1.65rem;
+      font-size: 1rem;
+      font-weight: 750;
+      letter-spacing: .03em;
+    }
+
+    .brand::before {
+      content: "";
+      width: .75rem;
+      height: .75rem;
+      border: 2px solid #1e684f;
+      border-radius: 50%;
+      background: #b7ef64;
+    }
+
+    h1 {
+      max-width: 13ch;
+      margin: 0;
+      font-size: clamp(2.25rem, 4.5vw, 3.8rem);
+      font-weight: 750;
+      line-height: 1.12;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+
+    .description {
+      max-width: 29ch;
+      margin: 1.25rem 0 2rem;
+      color: #4b625b;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+
+    .access {
+      display: inline-flex;
+      min-height: 3.25rem;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      padding: .8rem 1.25rem;
+      border-radius: .65rem;
+      background: #174c3e;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color .15s ease;
+    }
+
+    .access:hover { background: #10382d; }
+
+    .access:focus-visible {
+      outline: 3px solid #206950;
+      outline-offset: 4px;
+    }
+
+    .illustration {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 100%;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 72% 30%, #245747, transparent 70%),
+        #102e2a;
+    }
+
+    .illustration::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background-image:
+        linear-gradient(#dcffdf12 1px, transparent 1px),
+        linear-gradient(90deg, #dcffdf12 1px, transparent 1px);
+      background-position: center;
+      background-size: 2rem 2rem;
+    }
+
+    .orbits {
+      position: relative;
+      width: min(84%, 24rem);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 100%;
+      height: 43%;
+      border: 1px solid #a4d5a384;
+      border-radius: 50%;
+      transform: rotate(var(--angle));
+    }
+
+    .orbit:nth-child(1) { --angle: -30deg; }
+    .orbit:nth-child(2) { --angle: 30deg; }
+    .orbit:nth-child(3) { --angle: 90deg; }
+
+    .orbit::after {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: .65rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #b7ef64;
+      content: "";
+      transform: translate(-50%, -50%);
+    }
+
+    .core {
+      z-index: 1;
+      width: 18%;
+      aspect-ratio: 1;
+      border: 1px solid #ecffba;
+      border-radius: 50%;
+      background: radial-gradient(circle at 37% 31%, #e4ffb1, #b7ef64 49%, #70b655 100%);
+      box-shadow: 0 0 3rem #b7ef6452;
+    }
+
+    @media (max-width: 43rem) {
+      .portal { grid-template-columns: 1fr; min-height: 0; }
+      .content { padding-block: 2.5rem; }
+      .illustration { min-height: 13rem; }
+      .orbits { width: min(68%, 15rem); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .access { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="portal">
+    <section class="content" aria-labelledby="portal-title">
+      <p class="brand">MSOLab</p>
+      <h1 id="portal-title">Cổng thành viên</h1>
+      <p class="description">Quản lý thành viên, công việc và tiến độ của nhóm nghiên cứu.</p>
+      <a class="access" href="https://pc01-1.tail7ccb66.ts.net/" referrerpolicy="no-referrer">
+        Truy cập hệ thống <span aria-hidden="true">→</span>
+      </a>
+    </section>
+    <div class="illustration" aria-hidden="true">
+      <div class="orbits">
+        <span class="orbit"></span>
+        <span class="orbit"></span>
+        <span class="orbit"></span>
+        <span class="core"></span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
